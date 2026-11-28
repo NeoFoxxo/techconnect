@@ -3,14 +3,15 @@ on:
   push:
     branches:
       - test-aws-oidc
-# permission can be added at job level or workflow level
 permissions:
-  id-token: write # This is required for requesting the JWT
-  contents: read # This is required for actions/checkout
+  id-token: write
+  contents: read
 jobs:
   DeployBackend:
     runs-on: ubuntu-latest
     steps:
+      - name: Debug OIDC claims
+        uses: github/actions-oidc-debugger@v1
       - name: configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6.3.1
         with:

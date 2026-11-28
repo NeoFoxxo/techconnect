@@ -1,11 +1,8 @@
 name: Deploy
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-env:
-  BUCKET_NAME: "BUCKET-NAME"
-  AWS_REGION: "AWS-REGION"
+  push:
+    branches:
+      - test-aws-oidc
 # permission can be added at job level or workflow level
 permissions:
   id-token: write # This is required for requesting the JWT

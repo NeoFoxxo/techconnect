@@ -17,7 +17,7 @@ jobs:
       - name: configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
-          role-to-assume: TechConnectGithubActionsTestRole
+          role-to-assume: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
           role-session-name: DeployBackendSession
           aws-region: us-east-1
       - name: Test access

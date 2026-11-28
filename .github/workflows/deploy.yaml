@@ -15,11 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: configure aws credentials
-        uses: aws-actions/configure-aws-credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: TechConnectGithubActionsTestRole
           role-session-name: DeployBackendSession
           aws-region: us-east-1
       - name: Test access
         run: |
+          aws sts get-caller-identity
           aws s3api head-bucket --bucket dawstats-storage

@@ -1,0 +1,25 @@
+name: Deploy
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+env:
+  BUCKET_NAME: "BUCKET-NAME"
+  AWS_REGION: "AWS-REGION"
+# permission can be added at job level or workflow level
+permissions:
+  id-token: write # This is required for requesting the JWT
+  contents: read # This is required for actions/checkout
+jobs:
+  DeployBackend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials
+        with:
+          role-to-assume: TechConnectGithubActionsTestRole
+          role-session-name: DeployBackendSession
+          aws-region: us-east-1
+      - name: Test access
+        run: |
+          aws s3api head-bucket --bucket dawstats-storage

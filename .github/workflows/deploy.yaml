@@ -25,9 +25,9 @@ jobs:
         run: npm ci
         working-directory: node_backend
 
-      - name: Build application
-        run: npm run build
-        working-directory: node_backend
+      # - name: Build application
+      #   run: npm run build
+      #   working-directory: node_backend
 
       - name: configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6.3.1

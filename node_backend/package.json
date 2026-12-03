@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch --env-file=.env server.js",
     "start": "node --env-file=.env server.js",
-    "prisma:migrate:deploy": "prisma migrate deploy --schema prisma",
+    "prisma:migrate:deploy": "prisma migrate deploy --schema prisma"
   },
   "keywords": [],
   "author": "",

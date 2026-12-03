@@ -41,7 +41,7 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
           role-session-name: DeployBackendSession
-          aws-region: us-east-1
+          aws-region: ap-southeast-2
 
       - name: Deploy
         run: |

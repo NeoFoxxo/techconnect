@@ -65,8 +65,14 @@ jobs:
             --environment-names "$EB_ENVIRONMENT"
 
           # If the deployment has errors, list them and fail the job
-          errors=$(aws elasticbeanstalk describe-events --environment-name "$EB_ENVIRONMENT" \
-            --start-time "$start" --severity ERROR --query 'Events[].Message' --output text)
+          errors=$(
+            aws elasticbeanstalk describe-events \
+              --environment-name "$EB_ENVIRONMENT" \
+              --start-time "$start" \
+              --severity ERROR \
+              --query 'Events[].Message' \
+              --output text
+          )
             
           if [ -n "$errors" ]; 
             then echo "$errors"; 

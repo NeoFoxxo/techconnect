@@ -30,7 +30,8 @@ jobs:
           cache-dependency-path: node_backend/package-lock.json
 
       - name: Bundle application
-        run: zip -r node_backend.zip node_backend
+        run: zip -r ../node_backend.zip .
+        working-directory: node_backend
 
       - name: Install dependencies
         run: npm ci

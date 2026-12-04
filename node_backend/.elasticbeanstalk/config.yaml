@@ -1,3 +1,7 @@
+environment-defaults:
+  treeo2-platform-api-test:
+    branch: null
+    repository: null
 global:
   default_ec2_keyname: null
   default_region: ap-southeast-2

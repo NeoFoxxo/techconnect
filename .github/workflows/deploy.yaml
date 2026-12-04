@@ -55,7 +55,7 @@ jobs:
 
       - name: Zip build
         run: zip -r ../node_backend.zip .
-        working_directory: node_backend
+        working-directory: node_backend
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:

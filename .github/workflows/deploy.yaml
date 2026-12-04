@@ -47,13 +47,13 @@ jobs:
         run: |
           VERSION="github-${GITHUB_SHA::8}-${GITHUB_RUN_ID}"
 
-          aws s3 cp node_backend.zip "s3://${EB_BUCKET}/${EB_FOLDER}/${VERSION}.zip"
+          aws s3 cp node_backend.zip "s3://${EB_BUCKET}/${EB_BUCKET_FOLDER}/${VERSION}.zip"
 
           aws elasticbeanstalk create-application-version \
             --application-name "$EB_APPLICATION" \
             --version-label "$VERSION" \
             --description "GitHub ${GITHUB_REPOSITORY}@${GITHUB_SHA}" \
-            --source-bundle S3Bucket="$EB_BUCKET",S3Key="${EB_FOLDER}/${VERSION}.zip"
+            --source-bundle S3Bucket="$EB_BUCKET", S3Key="${EB_BUCKET_FOLDER}/${VERSION}.zip"
 
           start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 

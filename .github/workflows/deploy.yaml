@@ -16,8 +16,10 @@ permissions:
   id-token: write
   contents: read
 jobs:
-  DeployBackend:
+  build:
     runs-on: ubuntu-latest
+    environment: test # TODO: Pick the environment dynamically once we add prod deployments
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -27,15 +29,34 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: node_backend/package-lock.json
-
-      - name: Bundle application
-        run: zip -r ../node_backend.zip .
-        working-directory: node_backend
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Create build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: node_backend
+          include-hidden-files: true # needed for .ebextensions & .ebignore
+          path: |
+            package.json
+            package-lock.json
+            server.js
+            .elasticbeanstalk/
         working-directory: node_backend
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v7
+        with:
+          name: node_backend
+          path: node_backend
+
+      - name: Zip build
+        run: zip -r ../node_backend.zip .
+        working_directory: node_backend
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:

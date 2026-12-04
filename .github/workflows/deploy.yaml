@@ -6,9 +6,9 @@ on:
 
 env:
   AWS_REGION: ap-southeast-2
-  ROLE_ARN: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
-  EB_APP: neofox-node-test-app
-  EB_ENV: neofox-node-test-env
+  AWS_ROLE_ARN: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
+  EB_APPLICATION: neofox-node-test-app
+  EB_ENVIRONMENT: neofox-node-test-env
   EB_BUCKET: elasticbeanstalk-ap-southeast-2-877874041803
   EB_BUCKET_FOLDER: neofox-node-test-app
 
@@ -38,7 +38,7 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ env.ROLE_ARN }}
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
           role-session-name: gh-${{ github.run_id }}-${{ github.run_attempt }}
           aws-region: ${{ env.AWS_REGION }}
           role-duration-seconds: 3600
@@ -47,29 +47,29 @@ jobs:
         run: |
           VERSION="github-${GITHUB_SHA::8}-${GITHUB_RUN_ID}"
 
-          aws s3 cp node_backend.zip "s3://${EB_BUCKET}/${EB_PREFIX}/${VERSION}.zip"
+          aws s3 cp node_backend.zip "s3://${EB_BUCKET}/${EB_FOLDER}/${VERSION}.zip"
 
           aws elasticbeanstalk create-application-version \
-            --application-name "$EB_APP" \
+            --application-name "$EB_APPLICATION" \
             --version-label "$VERSION" \
             --description "GitHub ${GITHUB_REPOSITORY}@${GITHUB_SHA}" \
-            --source-bundle S3Bucket="$EB_BUCKET",S3Key="${EB_PREFIX}/${VERSION}.zip"
+            --source-bundle S3Bucket="$EB_BUCKET",S3Key="${EB_FOLDER}/${VERSION}.zip"
 
           start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
           aws elasticbeanstalk update-environment \
-            --environment-name "$EB_ENV" \
+            --environment-name "$EB_ENVIRONMENT" \
             --version-label "$VERSION"
 
           aws elasticbeanstalk wait environment-updated \
-            --environment-names "$EB_ENV"
+            --environment-names "$EB_ENVIRONMENT"
 
           aws elasticbeanstalk describe-environments \
-            --environment-names "$EB_ENV" \
+            --environment-names "$EB_ENVIRONMENT" \
             --query 'Environments[0].[VersionLabel,Status,Health]' --output text
 
           # If the deployment has errors, list them and fail the job
-          errors=$(aws elasticbeanstalk describe-events --environment-name "$EB_ENV" \
+          errors=$(aws elasticbeanstalk describe-events --environment-name "$EB_ENVIRONMENT" \
             --start-time "$start" --severity ERROR --query 'Events[].Message' --output text)
             
           if [ -n "$errors" ]; 

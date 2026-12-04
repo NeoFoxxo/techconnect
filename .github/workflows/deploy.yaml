@@ -43,7 +43,7 @@ jobs:
             package-lock.json
             server.js
             .elasticbeanstalk/
-        working-directory: node_backend
+        working_directory: node_backend
 
   deploy:
     runs-on: ubuntu-latest

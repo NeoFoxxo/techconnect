@@ -1,5 +1,10 @@
+branch-defaults:
+  main:
+    environment: neofox-node-test-env
 global:
+  application_name: neofox-node-test-app
   default_ec2_keyname: null
+  default_platform: null
   default_region: ap-southeast-2
   include_git_submodules: true
   instance_profile: null

@@ -4,7 +4,7 @@ branch-defaults:
 global:
   application_name: neofox-node-test-app
   default_ec2_keyname: null
-  default_platform: null
+  default_platform: Node.js 22 running on 64bit Amazon Linux 2023
   default_region: ap-southeast-2
   include_git_submodules: true
   instance_profile: null

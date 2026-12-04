@@ -38,7 +38,6 @@ jobs:
       - name: Upload bundle to S3
         run: |
           aws s3 cp node_backend.zip s3://elasticbeanstalk-ap-southeast-2-877874041803/neofox-node-test-app/github-node_backend-${{ github.sha }}.zip
-        working-directory: node_backend
 
       - name: Create application version
         run: |
@@ -47,11 +46,9 @@ jobs:
           --version-label github-${{ github.sha }} \
           --description MyAppv2 \
           --source-bundle S3Bucket="elasticbeanstalk-ap-southeast-2-877874041803",S3Key="neofox-node-test-app/github-node_backend-${{ github.sha }}.zip"
-        working-directory: node_backend
 
       - name: Update environment
         run: |
           aws elasticbeanstalk update-environment \
           --environment-name neofox-node-test-env \
           --version-label github-${{ github.sha }}
-        working-directory: node_backend

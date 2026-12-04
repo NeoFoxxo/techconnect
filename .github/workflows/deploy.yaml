@@ -8,7 +8,7 @@ env:
   AWS_REGION: ap-southeast-2
   AWS_ROLE_ARN: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
   EB_APPLICATION: neofox-node-test-app
-  EB_ENVIRONMENT: neofox-node-test-env
+  EB_ENVIRONMENT: Neofox-node-test-env
   EB_BUCKET: elasticbeanstalk-ap-southeast-2-877874041803
   EB_BUCKET_FOLDER: neofox-node-test-app
 
@@ -64,12 +64,8 @@ jobs:
           aws elasticbeanstalk wait environment-updated \
             --environment-names "$EB_ENVIRONMENT"
 
-          aws elasticbeanstalk describe-environments \
-            --environment-names "$EB_ENVIRONMENT" \
-            --query 'Environments[0].[VersionLabel,Status,Health]' --output text
-
           # If the deployment has errors, list them and fail the job
-          errors=$(aws elasticbeanstalk describe-events --environment-name "$EB_ENVIRONMENT" \
+          errors=$(aws elasticbeanstalk describe-events --environment-name neofox-node-test-env \
             --start-time "$start" --severity ERROR --query 'Events[].Message' --output text)
             
           if [ -n "$errors" ]; 

@@ -9,12 +9,12 @@ const mailgunKey = process.env.MAILGUN_API_KEY;
 // Allow responses to be handled in the frontend
 app.use(cors({ origin: process.env.FRONTEND_URL }));
 
-if (!mailgunDomain) {
-  throw new Error("Mailgun domain was not set in .env.local");
-}
-if (!mailgunKey) {
-  throw new Error("Mailgun API key was not set in .env.local");
-}
+// if (!mailgunDomain) {
+//   throw new Error("Mailgun domain was not set in .env.local");
+// }
+// if (!mailgunKey) {
+//   throw new Error("Mailgun API key was not set in .env.local");
+// }
 
 const welcomeEmailContent = `
   <h1>Welcome to the DEV@DEAKIN Newsletter</h1>

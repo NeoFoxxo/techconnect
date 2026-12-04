@@ -39,11 +39,10 @@ jobs:
           name: node_backend
           include-hidden-files: true # needed for .ebextensions & .ebignore
           path: |
-            package.json
-            package-lock.json
-            server.js
-            .elasticbeanstalk/
-        working_directory: node_backend
+            node_backend/package.json
+            node_backend/package-lock.json
+            node_backend/server.js
+            node_backend/.elasticbeanstalk/
 
   deploy:
     runs-on: ubuntu-latest

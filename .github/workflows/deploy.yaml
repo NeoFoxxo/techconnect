@@ -43,7 +43,7 @@ jobs:
             node_backend/package.json
             node_backend/package-lock.json
             node_backend/server.js
-            node_backend/.elasticbeanstalk/
+            node_backend/.ebextensions/
 
   deploy:
     needs: build
@@ -97,7 +97,8 @@ jobs:
               --output text
           )
             
-          if [ -n "$errors" ]; 
-            then echo "$errors"; 
+          if [ -n "$errors" ]; then 
+            echo "$errors";
+          else
             exit 1; 
           fi

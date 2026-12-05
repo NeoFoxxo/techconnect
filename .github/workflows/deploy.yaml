@@ -59,7 +59,8 @@ jobs:
         run: zip -r ../node_backend.zip .
         working-directory: node_backend
 
-      - uses: aws-actions/configure-aws-credentials@v6
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           role-session-name: gh-${{ github.run_id }}-${{ github.run_attempt }}

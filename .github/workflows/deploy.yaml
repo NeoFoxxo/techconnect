@@ -44,6 +44,7 @@ jobs:
             node_backend/package-lock.json
             node_backend/server.js
             node_backend/.ebextensions/
+            node_backend/.npmrc
 
   deploy:
     needs: build

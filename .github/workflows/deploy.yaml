@@ -7,6 +7,14 @@ on:
 permissions:
   contents: read
 
+env:
+  AWS_REGION: ap-southeast-2
+  AWS_ROLE_ARN: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
+  EB_APPLICATION: neofox-node-test-app
+  EB_ENVIRONMENT: Neofox-node-test-env
+  EB_BUCKET: elasticbeanstalk-ap-southeast-2-877874041803
+  EB_BUCKET_FOLDER: neofox-node-test-app
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,7 +52,6 @@ jobs:
 
     needs: build
     runs-on: ubuntu-latest
-    environment: test # TODO: Pick the environment dynamically once we add prod deployments
 
     steps:
       - name: Download build
@@ -56,14 +63,6 @@ jobs:
       - name: Zip build
         run: zip -r ../node_backend.zip .
         working-directory: node_backend
-
-      - name: Show OIDC claims
-        env:
-          AUDIENCE: "sts.amazonaws.com"
-        run: |
-          TOKEN_JSON=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE")
-          ID_TOKEN=$(echo "$TOKEN_JSON" | jq -r .value)
-          echo "$ID_TOKEN" | awk -F. '{print $2}' | base64 -d 2>/dev/null | jq -r
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
@@ -80,7 +79,7 @@ jobs:
         run: |
           VERSION="github-${GITHUB_SHA::8}-${GITHUB_RUN_ID}"
 
-          aws s3 cp node_backend.zip "s3://${{ vars.EB_BUCKET }}/${{ vars.EB_BUCKET_FOLDER }}/${{ vars.VERSION }}.zip"
+          aws s3 cp node_backend.zip "s3://${EB_BUCKET}/${EB_BUCKET_FOLDER}/${VERSION}.zip"
 
           aws elasticbeanstalk create-application-version \
             --application-name "$EB_APPLICATION" \

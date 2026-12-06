@@ -62,7 +62,7 @@ jobs:
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           role-session-name: gh-${{ github.run_id }}-${{ github.run_attempt }}
-          aws-region: ${{ env.AWS_REGION }}
+          aws-region: ${{ vars.AWS_REGION }}
           role-duration-seconds: 3600
 
       - name: Verify AWS credentials
@@ -72,7 +72,7 @@ jobs:
         run: |
           VERSION="github-${GITHUB_SHA::8}-${GITHUB_RUN_ID}"
 
-          aws s3 cp node_backend.zip "s3://${{ env.EB_BUCKET }}/${{ env.EB_BUCKET_FOLDER }}/${{ env.VERSION }}.zip"
+          aws s3 cp node_backend.zip "s3://${{ vars.EB_BUCKET }}/${{ vars.EB_BUCKET_FOLDER }}/${{ vars.VERSION }}.zip"
 
           aws elasticbeanstalk create-application-version \
             --application-name "$EB_APPLICATION" \

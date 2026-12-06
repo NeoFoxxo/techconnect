@@ -7,14 +7,13 @@ on:
 permissions:
   contents: read
 
-
 env:
   AWS_REGION: ap-southeast-2
   AWS_ROLE_ARN: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
-  EB_APPLICATION: neofox-node-test-app
-  EB_ENVIRONMENT: Neofox-node-test-env
+  EB_APPLICATION: Neofox test
+  EB_ENVIRONMENT: Neofoxtest-env
   EB_BUCKET: elasticbeanstalk-ap-southeast-2-877874041803
-  EB_BUCKET_FOLDER: neofox-node-test-app
+  EB_BUCKET_FOLDER: Neofoxtest-env
 
 jobs:
   build:

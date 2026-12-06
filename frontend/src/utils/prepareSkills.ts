@@ -11,10 +11,10 @@ export default function prepareSkills(
 		const skill = allSkills?.find((skill) => skill.name === name)
 		return skill?.id
 	})
-	let skills: { id: number | undefined; rating: number }[] = []
+	const skills: { id: number | undefined; rating: number }[] = []
 
 	skillIds?.forEach((skillid, index) => {
-		let skillRating = formData?.skillRating![index]
+		const skillRating = formData?.skillRating![index]
 		skills.push({ id: skillid, rating: skillRating })
 	})
 

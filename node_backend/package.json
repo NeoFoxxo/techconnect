@@ -1,0 +1,26 @@
+{
+  "name": "solution",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch --env-file=.env server.js",
+    "start": "node server.js",
+    "prisma:migrate:deploy": "prisma migrate deploy --schema prisma",
+    "prisma:version": "prisma --version"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "prisma": "^6.19.2",
+    "@prisma/client": "^6.19.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19"
+  }
+}

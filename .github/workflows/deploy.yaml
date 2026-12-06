@@ -4,17 +4,9 @@ on:
     branches:
       - test-aws-oidc
 
-env:
-  AWS_REGION: ap-southeast-2
-  AWS_ROLE_ARN: arn:aws:iam::877874041803:role/TechConnectGithubActionsTestRole
-  EB_APPLICATION: neofox-node-test-app
-  EB_ENVIRONMENT: Neofox-node-test-env
-  EB_BUCKET: elasticbeanstalk-ap-southeast-2-877874041803
-  EB_BUCKET_FOLDER: neofox-node-test-app
-
 permissions:
-  id-token: write
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,7 +18,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
           cache-dependency-path: node_backend/package-lock.json
 
@@ -47,8 +39,13 @@ jobs:
             node_backend/.npmrc
 
   deploy:
+    permissions:
+      id-token: write
+
     needs: build
     runs-on: ubuntu-latest
+    environment: test # TODO: Pick the environment dynamically once we add prod deployments
+
     steps:
       - name: Download build
         uses: actions/download-artifact@v7
@@ -68,11 +65,14 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
           role-duration-seconds: 3600
 
+      - name: Verify AWS credentials
+        run: aws sts get-caller-identity
+
       - name: Deploy API
         run: |
           VERSION="github-${GITHUB_SHA::8}-${GITHUB_RUN_ID}"
 
-          aws s3 cp node_backend.zip "s3://${EB_BUCKET}/${EB_BUCKET_FOLDER}/${VERSION}.zip"
+          aws s3 cp node_backend.zip "s3://${{ env.EB_BUCKET }}/${{ env.EB_BUCKET_FOLDER }}/${{ env.VERSION }}.zip"
 
           aws elasticbeanstalk create-application-version \
             --application-name "$EB_APPLICATION" \
